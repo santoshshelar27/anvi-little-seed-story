@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Anvi's Little Seed Story</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+  <div class="app" id="app">
+    <canvas class="confetti-canvas" id="confettiCanvas" aria-hidden="true"></canvas>
+
+    <header class="top">
+      <div class="brand">🌱 ANVI'S STORY TIME</div>
+      <div class="top-actions">
+        <div class="stars-badge" id="starsBadge" title="Parts practiced">⭐ 0 / 11</div>
+        <button class="btn icon-btn" id="gameBtn" aria-pressed="false">🎮 Story Game</button>
+        <button class="btn icon-btn" id="fullscreenBtn" title="Toggle fullscreen">⛶ Fullscreen</button>
+      </div>
+    </header>
+
+    <main class="main" id="storyView">
+      <div class="visual">
+        <img id="sceneImg" alt="Story illustration">
+        <div class="spark" id="sceneCount">PART 1 / 11</div>
+        <div class="visual-label" id="visualTitle">Hello, everyone!</div>
+      </div>
+
+      <section class="story">
+        <div class="scene-no" id="sceneNo">WELCOME</div>
+        <h1 id="heading">The Little Seed</h1>
+        <p class="sub">Listen, do the action, and tell the story with a big smile!</p>
+
+        <div class="caption" id="caption"></div>
+        <div class="cue-card" id="cueCard" hidden></div>
+        <div class="caption stage-placeholder" id="stagePlaceholder" hidden>
+          🎤 Picture Only: Look at the picture and do the hand action!
+        </div>
+
+        <div class="hint-card" id="hintCard">
+          <span class="action-emoji" id="actionEmoji">😊</span>
+          <span class="hint-text" id="hint"></span>
+        </div>
+
+        <div class="practice-status" id="practiceStatus" hidden></div>
+
+        <div class="controls">
+          <button class="btn primary" id="playPart">▶ Play this part</button>
+          <button class="btn" id="play">▶ Play full story</button>
+          <button class="btn" id="pause">Ⅱ Pause</button>
+          <button class="btn" id="restart">↺ Start again</button>
+          <button class="btn" id="prev">← Back</button>
+          <button class="btn" id="next">Next →</button>
+        </div>
+
+        <div class="practice-tools">
+          <button class="btn chip" id="viewModeBtn">📖 Text: Full</button>
+          <button class="btn chip" id="speedBtn" aria-pressed="false">🐢 Speed: 1x</button>
+          <button class="btn chip" id="practiceBtn" aria-pressed="false">🔁 Auto-Pause: Off</button>
+          <button class="btn chip" id="recordBtn" aria-pressed="false">🎙️ Record My Voice</button>
+          <button class="btn chip" id="playRecordBtn" hidden>🔊 Play My Voice</button>
+        </div>
+
+        <p class="note">
+          Tip: Press <strong>Space</strong> to Play/Pause and <strong>← / →</strong> to move between parts.
+        </p>
+      </section>
+    </main>
+
+    <section class="game-view" id="gameView" hidden>
+      <div class="game-header">
+        <h2>🎮 Put the Story Pictures in Order!</h2>
+        <p id="gamePrompt">Tap picture <strong>1 of 6</strong> to build the story!</p>
+      </div>
+      <div class="game-slots" id="gameSlots"></div>
+      <div class="game-choices" id="gameChoices"></div>
+      <div class="game-feedback" id="gameFeedback"></div>
+      <div class="game-actions">
+        <button class="btn primary" id="gameResetBtn">🔀 Play Again</button>
+        <button class="btn" id="gameBackBtn">← Back to Story</button>
+      </div>
+    </section>
+
+    <div class="timeline" id="timelineBar">
+      <div class="bar">
+        <div class="fill" id="fill"></div>
+      </div>
+      <div class="time">
+        <span id="elapsed">0:00</span>
+        <span id="total">0:00</span>
+      </div>
+    </div>
+
+    <div class="memory">
+      <div class="memory-strip" id="memoryStrip">
+        <button class="mem-btn" data-part="2">🌱 Seed</button>
+        <span class="mem-arrow">→</span>
+        <button class="mem-btn" data-part="3">☀️ Sun</button>
+        <span class="mem-arrow">→</span>
+        <button class="mem-btn" data-part="4">🌧️ Rain</button>
+        <span class="mem-arrow">→</span>
+        <button class="mem-btn" data-part="5">🍃 Leaves</button>
+        <span class="mem-arrow">→</span>
+        <button class="mem-btn" data-part="6">🌼 Flower</button>
+        <span class="mem-arrow">→</span>
+        <button class="mem-btn" data-part="7">🐝 Friends</button>
+      </div>
+      <small>Tap any picture to jump to that part of the story!</small>
+    </div>
+
+    <div class="footer">Made with love for Anvi · Junior KG Storytelling Practice · Works offline</div>
+    <audio id="audio" preload="metadata"></audio>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+
+</html>
